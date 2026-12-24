@@ -1,2 +1,0 @@
-[console_scripts]
-frp-remover = frp_remover.cli:main
