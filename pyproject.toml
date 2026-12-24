@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frp-remover"
+version = "0.1.0"
+description = "FRP partition remover for owned devices (Termux)"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+frp-remover = "frp_remover.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["frp_remover*"]
