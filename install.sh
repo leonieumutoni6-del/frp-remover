@@ -23,17 +23,17 @@ fi
 
 echo "==> Writing mtk wrapper"
 mkdir -p "$HOME/.venv/bin"
-printf '%s\n' \
-  '#!/data/data/com.termux/files/usr/bin/bash' \
-  'cd "$HOME/my-new-project/MTKClient-NoRoot-Termux"' \
-  'exec "$HOME/.venv/bin/python3" mtk.py "$@"' \
-  > "$HOME/.venv/bin/mtk"
+cat > "$HOME/.venv/bin/mtk" << "MTKEOF"
+#!/data/data/com.termux/files/usr/bin/bash
+cd "$HOME/my-new-project/MTKClient-NoRoot-Termux"
+exec "$HOME/.venv/bin/python3" mtk.py "$@"
+MTKEOF
 chmod +x "$HOME/.venv/bin/mtk"
 
-echo "==> Adding ~/.venv/bin to PATH"
-if ! grep -q 'mynewprojectPATHFIX' "$HOME/.bashrc" 2>/dev/null; then
-  printf '\n# mynewprojectPATHFIX\nexport PATH="$HOME/.venv/bin:$PATH"\n' >> "$HOME/.bashrc"
-fi
+echo "==> Adding PATH entries to ~/.bashrc"
+grep -q "mynewprojectPATHFIX" "$HOME/.bashrc" 2>/dev/null || printf "\n# mynewprojectPATHFIX\nexport PATH=\"\$HOME/.venv/bin:\$PATH\"\n" >> "$HOME/.bashrc"
+VENV_BIN="$(pwd)/.venv/bin"
+grep -q "frpremoverPATHFIX" "$HOME/.bashrc" 2>/dev/null || printf "\n# frpremoverPATHFIX\nexport PATH=\"%s:\$PATH\"\n" "$VENV_BIN" >> "$HOME/.bashrc"
 
 echo ""
 echo "✅ Installed."
